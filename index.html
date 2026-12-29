@@ -141,7 +141,7 @@ footer .go{min-height:52px;padding:0 10px}footer button{min-height:52px}
 </section>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="hSheet" hidden><div><h2 id="hSheet"></h2><div data-lang></div></div></div>
 <div id="menu" role="dialog" aria-label="Menyu" hidden><div>
-  <button class="go" id="close">Oxumağa qayıt</button>
+  <div class="row"><button id="ev"></button><button class="go" id="close"></button></div>
   <h2 id="hLang"></h2><div class="row" data-lang></div>
   <h2 id="hTema"></h2><div class="tema row" data-tema></div>
   <h2 id="hSpeed"></h2><div class="row" id="speed"></div>
@@ -156,19 +156,19 @@ const LANGS={az:'Azərbaycan',tr:'Türkçe',en:'English',ru:'Русский'};
 const T={
 az:{pl:'Allâhummə salli ’alâ seyyidinâ və nəbiyyinâ Muhəmmədin salâtən',pm:'Allahım! Ağamız və Peyğəmbərimiz Muhəmmədə elə bir salavat göndər ki, onunla',
  h1:'Salavat-ı İksir-i Azam',flask:'Qırmızı iksir şüşəsi',
- go:'Başla',cont:'Davam et',again:'Yenidən oxu',zero:'Əvvəldən başla',amin:'Allah qəbul etsin',menu:'Menyu',back:'Oxumağa qayıt',lang:'Dil',speed:'Avtomatik sürət',sp:['Yavaş','Orta','Sürətli'],look:'Görünüş',ar:'Ərəbcə göstər',big:'Böyük yazı',parts:'Hissələr',card:'kart',cards:'kart',prev:'Geri',next:'Oxudum',end:'Amin, bitir',auto:'Avto',stop:'Dayandır',
+ go:'Başla',cont:'Davam et',again:'Yenidən oxu',zero:'Əvvəldən başla',amin:'Allah qəbul etsin',menu:'Menyu',back:'Oxumağa qayıt',ev:'Ana səhifə',lang:'Dil',speed:'Avtomatik sürət',sp:['Yavaş','Orta','Sürətli'],look:'Görünüş',ar:'Ərəbcə göstər',big:'Böyük yazı',parts:'Hissələr',card:'kart',cards:'kart',prev:'Geri',next:'Oxudum',end:'Amin, bitir',auto:'Avto',stop:'Dayandır',
  info:(n,s,d)=>(d?`Tamamlanan oxunuş: ${d}. `:'')+`${n} qısa kart, ${s} hissə. â, î, û uzun oxunur; ’ boğazdan gələn «ayn» və ya qısa fasilədir. Qaldığın yer bu telefonda yadda qalır.`},
 tr:{pl:'Allâhümme salli alâ seyyidinâ ve nebiyyinâ Muhammedin salâten',pm:'Allah’ım! Efendimiz ve Peygamberimiz Muhammed’e öyle bir salât eyle ki, onunla',
  h1:'Salavat-ı İksir-i Azam',flask:'Kırmızı iksir şişesi',
- go:'Başla',cont:'Devam et',again:'Yeniden oku',zero:'Baştan başla',amin:'Allah kabul etsin',menu:'Menü',back:'Okumaya dön',lang:'Dil',speed:'Otomatik hız',sp:['Yavaş','Orta','Hızlı'],look:'Görünüm',ar:'Arapça göster',big:'Büyük yazı',parts:'Bölümler',card:'kart',cards:'kart',prev:'Geri',next:'Okudum',end:'Âmin, bitir',auto:'Oto',stop:'Durdur',
+ go:'Başla',cont:'Devam et',again:'Yeniden oku',zero:'Baştan başla',amin:'Allah kabul etsin',menu:'Menü',back:'Okumaya dön',ev:'Ana sayfa',lang:'Dil',speed:'Otomatik hız',sp:['Yavaş','Orta','Hızlı'],look:'Görünüm',ar:'Arapça göster',big:'Büyük yazı',parts:'Bölümler',card:'kart',cards:'kart',prev:'Geri',next:'Okudum',end:'Âmin, bitir',auto:'Oto',stop:'Durdur',
  info:(n,s,d)=>(d?`Tamamlanan okuma: ${d}. `:'')+`${n} kısa kart, ${s} bölüm. â, î, û uzun okunur; ’ kısa bir duraktır. Kaldığın yer bu telefonda saklanır.`},
 en:{pl:'Allāhumma salli ’alā sayyidinā wa nabiyyinā Muhammadin salātan',pm:'O Allah, send upon our master and Prophet Muhammad a blessing by which You',
  h1:'Salawat Iksir-i Azam',flask:'Flask of red elixir',
- go:'Start',cont:'Continue',again:'Read again',zero:'Start over',amin:'May Allah accept it',menu:'Menu',back:'Back to reading',lang:'Language',speed:'Auto speed',sp:['Slow','Medium','Fast'],look:'Display',ar:'Show Arabic',big:'Large text',parts:'Parts',card:'card',cards:'cards',prev:'Back',next:'Next',end:'Ameen, finish',auto:'Auto',stop:'Stop',
+ go:'Start',cont:'Continue',again:'Read again',zero:'Start over',amin:'May Allah accept it',menu:'Menu',back:'Back to reading',ev:'Home',lang:'Language',speed:'Auto speed',sp:['Slow','Medium','Fast'],look:'Display',ar:'Show Arabic',big:'Large text',parts:'Parts',card:'card',cards:'cards',prev:'Back',next:'Next',end:'Ameen, finish',auto:'Auto',stop:'Stop',
  info:(n,s,d)=>(d?`Completed readings: ${d}. `:'')+`${n} short cards, ${s} parts. ā, ī, ū are long; ’ is a catch in the throat (ayn or hamza). Your place is saved on this phone.`},
 ru:{pl:'Алла́хумма салли ’аля́ саййидина́ ва набиййина́ Мухаммадин саля́тан',pm:'О Аллах! Благослови нашего господина и Пророка Мухаммада таким благословением, которым Ты',
  h1:'Салават Иксири А’зам',flask:'Колба с красным эликсиром',
- go:'Начать',cont:'Продолжить',again:'Прочитать снова',zero:'Начать сначала',amin:'Да примет Аллах',menu:'Меню',back:'Вернуться к чтению',lang:'Язык',speed:'Скорость автопрокрутки',sp:['Медленно','Средне','Быстро'],look:'Вид',ar:'Показать арабский',big:'Крупный текст',parts:'Разделы',card:'карточка',cards:'карточек',prev:'Назад',next:'Дальше',end:'Амин, завершить',auto:'Авто',stop:'Стоп',
+ go:'Начать',cont:'Продолжить',again:'Прочитать снова',zero:'Начать сначала',amin:'Да примет Аллах',menu:'Меню',back:'Вернуться к чтению',ev:'Главная',lang:'Язык',speed:'Скорость автопрокрутки',sp:['Медленно','Средне','Быстро'],look:'Вид',ar:'Показать арабский',big:'Крупный текст',parts:'Разделы',card:'карточка',cards:'карточек',prev:'Назад',next:'Дальше',end:'Амин, завершить',auto:'Авто',stop:'Стоп',
  info:(n,s,d)=>(d?`Завершённых чтений: ${d}. `:'')+`${n} коротких карточек, ${s} разделов. Гласные со знаком ударения (а́, и́, у́) тянутся; ’ означает гортанный звук или короткую паузу. Место чтения сохраняется в этом телефоне.`}};
 // Tema adları və hər temanın ilk ekrandakı cümləsi
 const TH={
@@ -394,7 +394,7 @@ function move(d){
   if(d<0&&!st.i)return;
   st.i+=d;show(d);
 }
-function finish(){setAuto(false);st.i=0;st.done++;save();home(true)}
+function finish(){setAuto(false);st.i=0;st.done++;save();ev(true)}
 function home(end){
   ended=!!end;$('read').hidden=true;$('start').hidden=false;level(end?N:Math.max(st.i,{iksir:0,yarpaq:0,gece:6}[st.th]));
   document.querySelector('h1').innerHTML=words(end?t.amin:t.h1);document.body.dataset.e='start';
@@ -402,12 +402,19 @@ function home(end){
   $('zero').hidden=!st.i;
   $('info').textContent=t.info(N,S.length,st.done);
 }
-function read(){$('start').hidden=true;$('read').hidden=false;document.body.dataset.e='read';show(1)}
+// oxu ekranı tarixçəyə yazılır: telefonun «geri» düyməsi saytdan çıxarmır, ana ekrana qaytarır
+const ireli=()=>{try{if(!history.state?.oxu)history.pushState({oxu:1},'')}catch{}};
+function ev(end){setAuto(false);$('menu').hidden=$('sheet').hidden=true;home(end);if(history.state?.oxu)history.back()}
+addEventListener('popstate',()=>{
+  if($('read').hidden)return;
+  if(!$('menu').hidden||!$('sheet').hidden){$('menu').hidden=$('sheet').hidden=true;show(0);ireli()}else ev();
+});
+function read(){ireli();$('start').hidden=true;$('read').hidden=false;document.body.dataset.e='read';show(1)}
 function look(){$('read').classList.toggle('noar',!st.ar);document.body.style.setProperty('--z',st.z);$('arab').setAttribute('aria-pressed',!!st.ar);$('size').setAttribute('aria-pressed',st.z>1);
   $('speed').innerHTML=t.sp.map((x,i)=>`<button data-v="${i}" aria-pressed="${st.v===i}">${x}</button>`).join('')}
 function lang(l){
   st.l=l;t=T[l];document.documentElement.lang=l;document.title={en:'Iksir-i Azam',ru:'Иксири А’зам'}[l]||'İksiri Azam';save();
-  for(const[i,x]of Object.entries({hTema:TH[l].n,zero:t.zero,open:t.menu,close:t.back,hLang:t.lang,hSheet:t.lang,dil:l.toUpperCase(),hSpeed:t.speed,hLook:t.look,hParts:t.parts,arab:t.ar,size:t.big,prev:t.prev,auto:auto?t.stop:t.auto}))$(i).textContent=x;
+  for(const[i,x]of Object.entries({hTema:TH[l].n,zero:t.zero,open:t.menu,close:t.back,ev:t.ev,hLang:t.lang,hSheet:t.lang,dil:l.toUpperCase(),hSpeed:t.speed,hLook:t.look,hParts:t.parts,arab:t.ar,size:t.big,prev:t.prev,auto:auto?t.stop:t.auto}))$(i).textContent=x;
   $('menu').setAttribute('aria-label',t.menu);$('dil').setAttribute('aria-label',t.lang+': '+LANGS[l]);$('sise').setAttribute('aria-label',t.flask);
   document.querySelectorAll('[data-lang]').forEach(e=>e.innerHTML=Object.entries(LANGS).map(([k,n])=>`<button lang="${k}" data-l="${k}" aria-pressed="${k===l}"${e.dataset.lang?` aria-label="${n}">${k.toUpperCase()}`:`>${n}`}</button>`).join(''));
   tema(st.th);look();parts();if($('read').hidden)home(ended);else show(0);
@@ -418,7 +425,7 @@ function tema(k){
   document.querySelectorAll('[data-tema]').forEach(e=>{e.setAttribute('role','group');e.setAttribute('aria-label',x.n);e.innerHTML=['iksir','yarpaq','gece'].map(i=>`<button data-t="${i}" aria-pressed="${i===k}"><i></i>${x[i][0]}</button>`).join('')});
 }
 // linkdə dil və tema qalsın: paylaşanda eyni görünüş açılsın
-function link(){const a=[];if(st.l!=='az')a.push(st.l);if(st.th!=='iksir')a.push(st.th);try{history.replaceState(null,'',location.pathname+(a.length?'?'+a.join('&'):''))}catch{}}
+function link(){const a=[];if(st.l!=='az')a.push(st.l);if(st.th!=='iksir')a.push(st.th);try{history.replaceState(history.state,'',location.pathname+(a.length?'?'+a.join('&'):''))}catch{}}
 document.querySelectorAll('[data-tema]').forEach(e=>e.onclick=x=>{const b=x.target.closest('button');if(!b)return;const k=b.dataset.t;tema(k);link();if($('read').hidden)home(ended);e.querySelector(`[data-t=${k}]`).focus()});
 function parts(){$('list').innerHTML=S.map((s,i)=>`<button data-i="${s.a}" aria-pressed="${C[st.i].s===i}">${s.t[st.l]}<span>${s.n} ${st.l==='ru'&&s.n===3?'карточки':t.cards}</span></button>`).join('')}
 document.querySelectorAll('[data-lang]').forEach(e=>e.onclick=x=>{const b=x.target.closest('button');if(!b)return;lang(b.dataset.l);
@@ -429,6 +436,7 @@ $('dil').onclick=()=>{setAuto(false);$('sheet').hidden=false;$('sheet').querySel
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))shut()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)shut()});
 $('go').onclick=read;
+$('ev').onclick=()=>{ev();$('go').focus()};
 $('zero').onclick=()=>{st.i=0;read()};
 $('next').onclick=()=>move(1);
 $('prev').onclick=()=>move(-1);
