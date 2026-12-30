@@ -8,7 +8,10 @@
 <meta property="og:description" content="Azərbaycanca · Türkçe · English · Русский. Kart-kart: ərəbcə, oxunuş, məna.">
 <meta property="og:type" content="website">
 <meta name="claude:search" content="Salavat-ı İksir-i Azam (Qırmızı İksir) kart-kart oxunur: ərəbcə, latın hərfləri ilə oxunuş və məna; Azərbaycanca, Türkçe, English və Русский. Toxunduqca kart yuxarı gedir, növbətisi gəlir, qırmızı iksir ekranı doldurur. Avtomatik oxuma, sürət seçimi və qaldığı yeri yadda saxlama var. Salavat, dua, zikr oxuyucusu.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500&family=Gentium+Book+Plus:wght@400;700&family=Noto+Sans:wght@400;600&family=Lora:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/192.png">
+<link rel="apple-touch-icon" href="ikon/192.png">
 <meta name="theme-color" content="#35080f">
 <style>
 :root{color-scheme:dark;--bg:#35080f;--sea:#9c1129;--ink:#fff;--key:#fff;--soft:#ffd9cf;--line:rgba(255,255,255,.28);--btn:#fff;--btnk:#7d0c20;--face:transparent;--on:rgba(255,255,255,.24);--onl:#fff;--dot:#fff;
@@ -61,6 +64,7 @@ h1{font:700 clamp(32px,9vw,48px)/1.08 var(--serif);margin:0;text-wrap:balance}
 .lang{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 [data-lang=qisa] button{min-width:54px;font-weight:600}[data-lang] button{flex:0 1 auto;padding:0 10px;font-size:15px}.row[data-lang] button{flex:1 1 auto}
 .go{background:var(--btn);color:var(--btnk);border:0;font-weight:600;min-height:54px;padding:0 28px}
+#yukle{display:flex;align-items:center;gap:10px}
 #start small{font-size:13px;max-width:46ch;color:var(--soft)}
 </style>
 <section id="start">
@@ -79,8 +83,36 @@ h1{font:700 clamp(32px,9vw,48px)/1.08 var(--serif);margin:0;text-wrap:balance}
   <div class="tema" data-tema></div>
   <button class="go" id="go">Başla</button>
   <button id="zero" hidden></button>
+  <button id="yukle" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span></span></button>
   <small id="info"></small>
 </section>
+
+<!-- Android tətbiqi: yükləmə, təlimat videosu, addımlar -->
+<style>
+#yuk{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:16px}
+#yuk>div{max-width:480px;margin:auto;display:grid;gap:12px;justify-items:start}
+#yuk h2{outline:0;font:700 28px/1.2 var(--serif);margin:0}#yuk h3{font:700 20px/1.3 var(--serif);margin:12px 0 0}
+#yuk p{margin:0;max-width:52ch}#yuk .go{display:flex;align-items:center;justify-content:center;width:100%;border-radius:var(--r);text-decoration:none;text-align:center}
+#yuk ol{margin:0;padding-left:1.3em;display:grid;gap:8px}#yuk ol::marker{font-weight:600}
+#yuk video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:#000}
+#yuk small{color:var(--soft);justify-self:center}#insta,#basladi{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;width:100%}
+</style>
+<section id="yuk" role="dialog" aria-modal="true" aria-labelledby="yH" hidden><div>
+  <button id="yBag"></button>
+  <h2 id="yH"></h2>
+  <p id="yP"></p>
+  <p id="insta" hidden></p>
+  <a class="go" id="apk" href="iksiri-azam.apk" download="iksiri-azam.apk"></a>
+  <p id="basladi" role="status" hidden></p>
+  <h3 id="yN"></h3>
+  <video id="yV" controls playsinline preload="none"></video>
+  <small id="yS"></small>
+  <ol id="yA"></ol>
+  <h3 id="yF"></h3>
+  <p id="yFp"></p>
+  <button id="pwa"></button>
+  <p id="pwaP" role="status" hidden></p>
+</div></section>
 
 <style>
 #read{position:relative;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:720px;margin:auto}
@@ -303,6 +335,21 @@ const RAW=`#Giriş|Giriş|Opening|Вступление
 =وَصَلَّى اللهُ عَلٰى سَيِّدِنَا وَنَبِيِّنَا مُحَمَّدٍ خَاتَمِ النَّبِيِّينَ وَإِمَامِ الْمُرْسَلِينَ، وَارْضَ عَنْ اٰلِهِ وَصَحْبِهِ أَجْمَعِينَ|Və sallallâhu ’alâ seyyidinâ və nəbiyyinâ Muhəmmədin xâtəmin-nəbiyyînə və imâmil-mursəlîn, vərda ’an âlihî və sahbihî əcmə’în|Allahın salavatı ağamız və Peyğəmbərimiz, nəbilərin sonuncusu və rəsulların imamı Muhəmmədə olsun. Onun ailəsindən və bütün səhabələrindən razı ol.|Ve sallallâhu alâ seyyidinâ ve nebiyyinâ Muhammedin hâtemin-nebiyyîne ve imâmil-mürselîn, verda an âlihî ve sahbihî ecmaîn|Allah’ın salâtı Efendimiz ve Peygamberimiz, nebilerin sonuncusu ve resullerin imamı Muhammed’e olsun. Ailesinden ve bütün ashabından razı ol.|Wa sallallāhu ’alā sayyidinā wa nabiyyinā Muhammadin khātamin-nabiyyīna wa imāmil-mursalīn, warda ’an ālihī wa sahbihī ajma’īn|May Allah bless our master and Prophet Muhammad, seal of the prophets and leader of the messengers. Be pleased with his family and all his companions.|Ва саллалла́ху ’аля́ саййидина́ ва набиййина́ Мухаммадин ха́тамин-набиййи́на ва има́миль-мурсали́н, варда ’ан а́лихи́ ва сахбихи́ аджма’и́н|Да благословит Аллах нашего господина и Пророка Мухаммада, печать пророков и предводителя посланников. Будь доволен его семьёй и всеми его сподвижниками.
 =سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ|Subhânə rabbikə rabbil-’izzəti ’ammâ yasifûn, və səlâmun ’aləl-mursəlîn, vəl-həmdu lillâhi rabbil-’âləmîn|İzzət sahibi olan Rəbbin onların vəsf etdiklərindən pakdır. Rəsullara salam olsun! Həmd aləmlərin Rəbbi Allaha məxsusdur. (Saffat, 180–182)|Sübhâne rabbike rabbil-izzeti ammâ yasıfûn, ve selâmün alel-mürselîn, vel-hamdü lillâhi rabbil-âlemîn|İzzet sahibi Rabbin, onların nitelendirmelerinden münezzehtir. Resullere selâm olsun! Hamd, âlemlerin Rabbi Allah’a mahsustur. (Sâffât, 180–182)|Subhāna rabbika rabbil-’izzati ’ammā yasifūn, wa salāmun ’alal-mursalīn, wal-hamdu lillāhi rabbil-’ālamīn|Glory be to your Lord, the Lord of might, far above what they describe. Peace be upon the messengers, and all praise belongs to Allah, Lord of the worlds. (As-Saffat, 180–182)|Субха́на раббика раббиль-’иззати ’амма́ йасифу́н, ва саля́мун ’аляль-мурсали́н, валь-хамду лилля́хи раббиль-’а́лями́н|Пречист твой Господь, Господь могущества, от того, что они приписывают. Мир посланникам, и хвала Аллаху, Господу миров. (Ас-Саффат, 180–182)`;
 
+// Android tətbiqi ekranının mətnləri. Dırnaq içindəki sözlər Android və Chrome-un öz tərcümələrindən götürülüb.
+const Y={
+az:{b:'Android üçün yüklə',h:'Android tətbiqi',p:'İnternetsiz işləyir, bütün kartlar içindədir. Heç bir icazə istəmir. Həcmi 1 MB.',a:'Tətbiqi yüklə',s:'Yükləmə başladı. İndi aşağıdakı addımları izlə.',n:'Necə quraşdırılır',
+ l:['«Fayl zərərli ola bilər» yazısı çıxsa, «Hər bir halda endirin» seç. Chrome bunu mağazadan kənar tətbiqlərin çoxuna yazır.','Yüklənən faylı aç.','Telefon icazə istəsə, «Ayarlar» düyməsinə bas, icazəni yandır və geri qayıt.','«Quraşdırın», sonra «Açın» düyməsinə bas.','Sonda həmin icazəni yenidən söndürə bilərsən. Tətbiq işləməyə davam edir.'],
+ f:'Telefon icazə vermirsə',fp:'Samsung-da «Auto Blocker», bəzi telefonlarda Play Protect faylı dayandıra bilər. Qorumanı söndürmə: saytı Chrome ilə quraşdır. O heç bir icazə istəmir və internetsiz də işləyir.',c:'Chrome ilə quraşdır',cp:'Bu səhifəni Chrome-da aç, ⋮ menyusuna bas və «Ana ekrana əlavə edin» seç.',i:'Instagram və Facebook daxilində fayl yüklənmir. Əvvəl ⋮ menyusundan səhifəni brauzerdə aç, sonra yenidən bas.',v:'Quraşdırma videosu'},
+tr:{b:'Android için yükle',h:'Android uygulaması',p:'İnternetsiz çalışır, bütün kartlar içindedir. Hiçbir izin istemez. Boyutu 1 MB.',a:'Uygulamayı yükle',s:'İndirme başladı. Şimdi aşağıdaki adımları izle.',n:'Nasıl kurulur',
+ l:['“Dosya zararlı olabilir” yazısı çıkarsa “Yine de indir”i seç. Chrome bunu mağaza dışındaki uygulamaların çoğuna yazar.','İndirilen dosyayı aç.','Telefon izin isterse “Ayarlar”a dokun, izni aç ve geri dön.','“Yükle”ye, sonra “Aç”a dokun.','Sonunda bu izni tekrar kapatabilirsin. Uygulama çalışmaya devam eder.'],
+ f:'Telefon izin vermiyorsa',fp:'Samsung’da “Auto Blocker”, bazı telefonlarda Play Protect dosyayı durdurabilir. Korumayı kapatma: siteyi Chrome ile kur. Hiçbir izin istemez ve internetsiz de çalışır.',c:'Chrome ile kur',cp:'Bu sayfayı Chrome’da aç, ⋮ menüsüne dokun ve “Ana ekrana ekle”yi seç.',i:'Instagram ve Facebook içinde dosya inmez. Önce ⋮ menüsünden sayfayı tarayıcıda aç, sonra tekrar dokun.',v:'Kurulum videosu'},
+en:{b:'Download for Android',h:'Android app',p:'Works without internet, with every card inside. Asks for no permissions. Size 1 MB.',a:'Download the app',s:'The download has started. Now follow the steps below.',n:'How to install',
+ l:['If you see “File might be harmful”, choose “Download anyway”. Chrome says this about most apps from outside the store.','Open the downloaded file.','If the phone asks for permission, tap “Settings”, turn the permission on and go back.','Tap “Install”, then “Open”.','You can turn that permission off again at the end. The app keeps working.'],
+ f:'If your phone won’t allow it',fp:'“Auto Blocker” on Samsung, or Play Protect on some phones, may stop the file. Leave the protection on and install the site through Chrome instead. It needs no permission and also works offline.',c:'Install with Chrome',cp:'Open this page in Chrome, tap the ⋮ menu and choose “Add to Home screen”.',i:'Files can’t be downloaded inside Instagram or Facebook. First open the page in your browser from the ⋮ menu, then tap again.',v:'Installation video'},
+ru:{b:'Скачать для Android',h:'Приложение для Android',p:'Работает без интернета, все карточки внутри. Не просит никаких разрешений. Размер 1 МБ.',a:'Скачать приложение',s:'Загрузка началась. Теперь следуйте шагам ниже.',n:'Как установить',
+ l:['Если появится «Файл может быть опасным», выберите «Все равно скачать». Chrome пишет так о большинстве приложений не из магазина.','Откройте скачанный файл.','Если телефон попросит разрешение, нажмите «Настройки», включите его и вернитесь назад.','Нажмите «Установить», затем «Открыть».','В конце это разрешение можно снова выключить. Приложение продолжит работать.'],
+ f:'Если телефон не разрешает',fp:'Файл может остановить Auto Blocker на Samsung или Play Protect на некоторых телефонах. Не отключайте защиту: установите сайт через Chrome. Разрешений не нужно, без интернета он тоже работает.',c:'Установить через Chrome',cp:'Откройте эту страницу в Chrome, нажмите меню ⋮ и выберите «Добавить на главный экран».',i:'Внутри Instagram и Facebook файлы не скачиваются. Сначала откройте страницу в браузере через меню ⋮, затем нажмите ещё раз.',v:'Видео об установке'}};
+
 const S=[],C=[];
 for(const l of RAW.split('\n')){
   if(l[0]==='#'){const[x,y,z,u]=l.slice(1).split('|');S.push({t:{az:x,tr:y,en:z,ru:u},a:C.length});continue}
@@ -406,22 +453,45 @@ function home(end){
 const ireli=()=>{try{if(!history.state?.oxu)history.pushState({oxu:1},'')}catch{}};
 function ev(end){setAuto(false);$('menu').hidden=$('sheet').hidden=true;home(end);if(history.state?.oxu)history.back()}
 addEventListener('popstate',()=>{
+  if(!$('yuk').hidden)return yukBag();
   if($('read').hidden)return;
   if(!$('menu').hidden||!$('sheet').hidden){$('menu').hidden=$('sheet').hidden=true;show(0);ireli()}else ev();
 });
 function read(){ireli();$('start').hidden=true;$('read').hidden=false;document.body.dataset.e='read';show(1)}
 function look(){$('read').classList.toggle('noar',!st.ar);document.body.style.setProperty('--z',st.z);$('arab').setAttribute('aria-pressed',!!st.ar);$('size').setAttribute('aria-pressed',st.z>1);
   $('speed').innerHTML=t.sp.map((x,i)=>`<button data-v="${i}" aria-pressed="${st.v===i}">${x}</button>`).join('')}
+const APP=!!window.Tetbiq,UA=navigator.userAgent,ANDROID=/Android/i.test(UA),EV=APP||matchMedia('(display-mode:standalone)').matches,
+ DAXILI=ANDROID&&/Instagram|FBAN|FBAV|FB_IAB|; wv\)/.test(UA); // Instagram, Facebook və s. daxili brauzeri fayl yükləmir
+$('yukle').hidden=EV||/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+function yukMetn(){const y=Y[st.l],v=$('yV');
+  $('yukle').lastElementChild.textContent=y.b;
+  for(const[i,x]of Object.entries({yBag:t.prev,yH:y.h,yP:y.p,insta:y.i,apk:y.a,basladi:y.s,yN:y.n,yF:y.f,yFp:y.fp,pwa:y.c,pwaP:y.cp}))$(i).textContent=x;
+  $('yA').innerHTML=y.l.map(x=>`<li>${x}</li>`).join('');v.setAttribute('aria-label',y.v);
+  if(v.dataset.l!==st.l&&!APP){v.dataset.l=st.l;v.poster=`video/telimat-${st.l}.jpg`;v.src=`video/telimat-${st.l}.mp4`}}
+function yukAc(){$('yuk').hidden=false;$('yuk').scrollTop=0;$('insta').hidden=!DAXILI;try{if(!history.state?.yuk)history.pushState({yuk:1},'')}catch{}$('yH').tabIndex=-1;$('yH').focus()}
+function yukBag(){$('yuk').hidden=true;$('yV').pause();if(history.state?.yuk)history.back();$('yukle').focus()}
+$('yukle').onclick=()=>{yukAc();if(ANDROID)$('apk').click()};
+$('yBag').onclick=yukBag;
+$('apk').onclick=e=>{
+  if(DAXILI){e.preventDefault();$('insta').hidden=false; // səhifəni Chrome-da açmağa çalış, alınmasa, yazı kömək edir
+    location.href=`intent://${location.host}${location.pathname}?${st.l}&${st.th}&yukle#Intent;scheme=https;package=com.android.chrome;end`;return}
+  $('basladi').hidden=false};
+let teklif;addEventListener('beforeinstallprompt',e=>{e.preventDefault();teklif=e});
+$('pwa').onclick=async()=>{if(teklif){const e=teklif;teklif=null;e.prompt();if((await e.userChoice).outcome==='accepted')return}$('pwaP').hidden=false};
+// Chrome ilə quraşdırılanda bütün şriftləri də yaddaşa yığ ki, hər tema internetsiz düzgün görünsün
+const yig=async()=>{try{const c=await caches.open('iksir'),s=await(await fetch('fonts/fonts.css')).text();await c.addAll([...s.matchAll(/url\((.+?)\)/g)].map(m=>'fonts/'+m[1]))}catch{}};
+if(!APP&&'serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});addEventListener('appinstalled',yig);if(EV)yig()}
 function lang(l){
   st.l=l;t=T[l];document.documentElement.lang=l;document.title={en:'Iksir-i Azam',ru:'Иксири А’зам'}[l]||'İksiri Azam';save();
   for(const[i,x]of Object.entries({hTema:TH[l].n,zero:t.zero,open:t.menu,close:t.back,ev:t.ev,hLang:t.lang,hSheet:t.lang,dil:l.toUpperCase(),hSpeed:t.speed,hLook:t.look,hParts:t.parts,arab:t.ar,size:t.big,prev:t.prev,auto:auto?t.stop:t.auto}))$(i).textContent=x;
   $('menu').setAttribute('aria-label',t.menu);$('dil').setAttribute('aria-label',t.lang+': '+LANGS[l]);$('sise').setAttribute('aria-label',t.flask);
   document.querySelectorAll('[data-lang]').forEach(e=>e.innerHTML=Object.entries(LANGS).map(([k,n])=>`<button lang="${k}" data-l="${k}" aria-pressed="${k===l}"${e.dataset.lang?` aria-label="${n}">${k.toUpperCase()}`:`>${n}`}</button>`).join(''));
-  tema(st.th);look();parts();if($('read').hidden)home(ended);else show(0);
+  tema(st.th);look();parts();yukMetn();if($('read').hidden)home(ended);else show(0);
 }
 function tema(k){
   st.th=k;save();const x=TH[st.l];document.documentElement.dataset.th=k;$('sub').textContent=x[k][1];
   document.querySelector('[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if(APP)Tetbiq.reng(document.querySelector('[name=theme-color]').content);
   document.querySelectorAll('[data-tema]').forEach(e=>{e.setAttribute('role','group');e.setAttribute('aria-label',x.n);e.innerHTML=['iksir','yarpaq','gece'].map(i=>`<button data-t="${i}" aria-pressed="${i===k}"><i></i>${x[i][0]}</button>`).join('')});
 }
 // linkdə dil və tema qalsın: paylaşanda eyni görünüş açılsın
@@ -434,7 +504,7 @@ document.querySelectorAll('[data-lang]').forEach(e=>e.onclick=x=>{const b=x.targ
 function shut(){$('sheet').hidden=true;$('dil').focus()}
 $('dil').onclick=()=>{setAuto(false);$('sheet').hidden=false;$('sheet').querySelector('[aria-pressed=true]').focus()};
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))shut()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)shut()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('yuk').hidden)yukBag();else if(!$('sheet').hidden)shut()});
 $('go').onclick=read;
 $('ev').onclick=()=>{ev();$('go').focus()};
 $('zero').onclick=()=>{st.i=0;read()};
@@ -455,7 +525,7 @@ $('speed').onclick=e=>{const b=e.target.closest('button');if(b){st.v=+b.dataset.
 $('arab').onclick=()=>{st.ar=st.ar?0:1;save();look()};
 $('size').onclick=()=>{st.z=st.z>1?1:1.2;save();look()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)setAuto(false)});
-lang(st.l);
+{const y=location.search.includes('yukle');lang(st.l);if(y&&!EV)yukAc()}
 }
 </script>
 </body>
