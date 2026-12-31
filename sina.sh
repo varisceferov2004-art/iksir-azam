@@ -5,8 +5,8 @@ S(){ sleep ${2:-3}; adb exec-out screencap -p > s/$1.png; }
 D(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml > s/$1.xml; }
 adb shell am start -W -n $P/.Ana; S 1 15; D 1
 W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); X=$((${W%x*}/2)); Y=$((${W#*x}/2))
-python3 tap.py 'Leaf|Yarpaq|Yaprak'; S 2 3
-python3 tap.py 'Start|Başla'; S 3 3
+python3 tap.py 'RU'; sleep 2; python3 tap.py 'Лист|Листья|Leaf'; S 2 3
+python3 tap.py 'Start|Başla|Начать'; S 3 3
 for i in 1 2 3 4; do adb shell input tap $X $Y; sleep 1; done; S 4 2
 adb shell input keyevent 4; S 5 3; D 5
 adb shell am force-stop $P; adb shell am start -W -n $P/.Ana; S 6 10; D 6
