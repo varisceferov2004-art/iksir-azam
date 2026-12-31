@@ -25,14 +25,14 @@
 .bg{position:fixed;pointer-events:none}
 html:not([data-th=iksir]) #sea,html:not([data-th=iksir]) .sise,html:not([data-th=yarpaq]) .yq,html:not([data-th=gece]) .gc{display:none!important}
 #agac,#goy .ay{transition:opacity 1.4s}[data-e=start] #agac,[data-e=start] #goy .ay{opacity:0!important}
-#agac,#agac0{overflow:visible}#agac{left:50%;bottom:-8px;height:min(92dvh,900px);aspect-ratio:400/560;transform:translateX(-50%)}
+#agac,#agac0{overflow:visible}#agac{left:50%;bottom:-8px;height:min(92vh,900px);height:min(92dvh,900px);aspect-ratio:400/560;transform:translateX(-50%)}
 .bud{fill:none;stroke-linecap:round;stroke:#7a6a55}#agac .bud{stroke:#ded5c0}
 .lf{transform:scale(0);transition:transform .9s cubic-bezier(.3,1.5,.5,1)}.lf.on{transform:none}
 .lf path{fill:var(--c)}.lf line{stroke:#f2eadb;stroke-width:.7;opacity:.6}
 #agac .lf{opacity:.17;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity 2.6s .7s}#agac .lf.yeni{opacity:.6;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .1s}
-#kuleyi{inset:0;overflow:hidden}#kuleyi svg{position:absolute;top:-40px;width:17px;height:27px;opacity:.36;animation:dus linear infinite}
+#kuleyi{top:0;right:0;bottom:0;left:0;overflow:hidden}#kuleyi svg{position:absolute;top:-40px;width:17px;height:27px;opacity:.36;animation:dus linear infinite}
 @keyframes dus{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(34px,27vh) rotate(95deg)}50%{transform:translate(-14px,54vh) rotate(150deg)}75%{transform:translate(38px,81vh) rotate(260deg)}100%{transform:translate(6px,112vh) rotate(330deg)}}
-#goy{inset:0;width:100%;height:100%}#goy .u{fill:#8d9cc4;opacity:.22;transition:opacity 1.2s,fill 1.2s}#goy .u.on{fill:#f7e7bd;opacity:.8}#goy .u.yeni{animation:yan 1.6s ease-out}
+#goy{top:0;right:0;bottom:0;left:0;width:100%;height:100%}#goy .u{fill:#8d9cc4;opacity:.22;transition:opacity 1.2s,fill 1.2s}#goy .u.on{fill:#f7e7bd;opacity:.8}#goy .u.yeni{animation:yan 1.6s ease-out}
 @keyframes yan{0%{transform:scale(0)}35%{transform:scale(3.4)}100%{transform:scale(1)}}.u{transform-box:fill-box;transform-origin:center}
 #goy .ay{opacity:.1}.isiq{fill:#f3e6c4}.kolge{fill:#26345a}
 .hero{height:min(33vh,280px);flex:none}
@@ -45,7 +45,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);ov
 button{font:inherit;color:inherit;background:var(--face);border:1px solid var(--line);border-radius:var(--r);min-height:46px;padding:0 14px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--onl);outline-offset:2px}
 [hidden]{display:none!important}
-#sea{position:fixed;inset:0;transform:translateY(94%);transition:transform 1s cubic-bezier(.3,.8,.3,1);pointer-events:none;background:var(--sea)}
+#sea{position:fixed;top:0;right:0;bottom:0;left:0;transform:translateY(94%);transition:transform 1s cubic-bezier(.3,.8,.3,1);pointer-events:none;background:var(--sea)}
 #sea svg{position:absolute;bottom:calc(100% - 1px);left:0;width:200%;height:22px;fill:var(--sea);animation:w 9s linear infinite}
 @keyframes w{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -58,7 +58,7 @@ button:focus-visible{outline:3px solid var(--onl);outline-offset:2px}
 <svg id="goy" class="bg gc" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
 <style>
-#start{position:relative;height:100dvh;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:20px 24px;gap:12px}
+#start{position:relative;height:100vh;height:100dvh;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:20px 24px;gap:12px}
 h1{font:700 clamp(32px,9vw,48px)/1.08 var(--serif);margin:0;text-wrap:balance}
 #start p{margin:0;max-width:34ch;color:var(--soft)}
 .lang{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -89,7 +89,7 @@ h1{font:700 clamp(32px,9vw,48px)/1.08 var(--serif);margin:0;text-wrap:balance}
 
 <!-- Android tətbiqi: yükləmə, təlimat videosu, addımlar -->
 <style>
-#yuk{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:16px}
+#yuk{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--bg);overflow:auto;padding:16px}
 #yuk>div{max-width:480px;margin:auto;display:grid;gap:12px;justify-items:start}
 #yuk h2{outline:0;font:700 28px/1.2 var(--serif);margin:0}#yuk h3{font:700 20px/1.3 var(--serif);margin:12px 0 0}
 #yuk p{margin:0;max-width:52ch}#yuk .go{display:flex;align-items:center;justify-content:center;width:100%;border-radius:var(--r);text-decoration:none;text-align:center}
@@ -115,11 +115,11 @@ h1{font:700 clamp(32px,9vw,48px)/1.08 var(--serif);margin:0;text-wrap:balance}
 </div></section>
 
 <style>
-#read{position:relative;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:720px;margin:auto}
+#read{position:relative;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:720px;margin:auto}
 header{padding:12px 16px 0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .act{display:flex;gap:8px;flex:none}#dil{font-weight:600;padding:0 13px}
-#sheet{position:fixed;inset:0;background:var(--veil);display:grid;place-items:center;padding:20px}
+#sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--veil);display:grid;place-items:center;padding:20px}
 #sheet>div{width:100%;max-width:360px;background:var(--panel);color:var(--pk);border-radius:20px;padding:20px;display:grid;gap:10px;animation:in .3s cubic-bezier(.2,.8,.3,1)}
 #sheet h2{font:700 24px/1.2 var(--serif);margin:0 0 4px;text-align:center}
 #sheet [data-lang]{display:grid;gap:10px}
@@ -132,7 +132,7 @@ header{padding:12px 16px 0}
 #dots{display:flex;gap:4px;margin-top:10px}
 #dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}#dots i.on{background:var(--dot)}
 #stage{position:relative;overflow:hidden;cursor:pointer;touch-action:pan-y}
-.card{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:14px 20px;text-align:center}
+.card{position:absolute;top:0;right:0;bottom:0;left:0;overflow-y:auto;display:flex;flex-direction:column;padding:14px 20px;text-align:center}
 .card>div{margin:auto 0;width:100%}
 .card.in{animation:in .45s cubic-bezier(.2,.8,.3,1)}
 .card.back{animation:back .4s cubic-bezier(.2,.8,.3,1)}
@@ -140,6 +140,7 @@ header{padding:12px 16px 0}
 @keyframes in{from{transform:translateY(45%);opacity:0}}
 @keyframes back{from{transform:translateY(-45%);opacity:0}}
 @keyframes out{to{transform:translateY(-75%) scale(.92);opacity:0}}
+.ar,.ar *{font-feature-settings:"cv62" 1}/* təşdidli kəsrə hərfin altında görünsün */
 .ar{font:400 calc(clamp(22px,5.9vw,28px)*var(--z,1))/1.7 "Scheherazade New","Noto Naskh Arabic",serif;margin:0 0 14px;color:var(--soft);text-wrap:balance}
 .ar b{display:block;color:var(--ink);font-weight:500;font-size:1.62em;line-height:1.65;word-spacing:.08em}
 .long .ar b{font-size:1.3em;line-height:1.75}
@@ -154,7 +155,7 @@ header{padding:12px 16px 0}
 footer{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:10px 16px 16px}
 footer .go{min-height:52px;padding:0 10px}footer button{min-height:52px}
 [aria-pressed=true]{background:var(--on);border-color:var(--onl)}
-#menu{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:16px}
+#menu{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--bg);overflow:auto;padding:16px}
 #menu>div{max-width:640px;margin:auto;display:grid;gap:10px}
 #menu h2{font:700 24px/1.2 var(--serif);margin:8px 0 0}
 .tema{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tema button{display:flex;align-items:center;gap:8px;padding:0 13px 0 9px;font-size:15px}
@@ -165,6 +166,8 @@ footer .go{min-height:52px;padding:0 10px}footer button{min-height:52px}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto;padding:6px 12px}
 #list{display:grid;gap:8px}#list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start}
 #list span{color:var(--soft);white-space:nowrap}
+/* köhnə Android (Chrome 86 və aşağı): flex aralığı və aspect-ratio yoxdur */
+@supports not (inset:0){#start>*{margin-top:6px!important;margin-bottom:6px!important}.lang>*,.tema>*,.row>*{margin:3px}#yukle>*+*,.tema button>*+*,.top>*+*,.act>*+*,#list button>*+*{margin-left:8px}#dots>*+*{margin-left:4px}#agac{width:min(66vh,643px)}#yuk video{height:533px}}
 </style>
 <section id="read" hidden>
   <header><div class="top"><div><b id="sec"></b><br><span id="num"></span></div><div class="act"><button id="dil" aria-haspopup="dialog"></button><button id="open">Menyu</button></div></div><div id="dots"></div></header>
@@ -479,7 +482,7 @@ $('apk').onclick=e=>{
 let teklif;addEventListener('beforeinstallprompt',e=>{e.preventDefault();teklif=e});
 $('pwa').onclick=async()=>{if(teklif){const e=teklif;teklif=null;e.prompt();if((await e.userChoice).outcome==='accepted')return}$('pwaP').hidden=false};
 // Chrome ilə quraşdırılanda bütün şriftləri də yaddaşa yığ ki, hər tema internetsiz düzgün görünsün
-const yig=async()=>{try{const c=await caches.open('iksir'),s=await(await fetch('fonts/fonts.css')).text();await c.addAll([...s.matchAll(/url\((.+?)\)/g)].map(m=>'fonts/'+m[1]))}catch{}};
+const yig=async()=>{try{const c=await caches.open('iksir2'),s=await(await fetch('fonts/fonts.css')).text();await c.addAll([...s.matchAll(/url\((.+?)\)/g)].map(m=>'fonts/'+m[1]))}catch{}};
 if(!APP&&'serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});addEventListener('appinstalled',yig);if(EV)yig()}
 function lang(l){
   st.l=l;t=T[l];document.documentElement.lang=l;document.title={en:'Iksir-i Azam',ru:'Иксири А’зам'}[l]||'İksiri Azam';save();

@@ -1,7 +1,7 @@
 // İnternet varsa həmişə təzə səhifə, yoxdursa yaddaşdakı. Video və APK yaddaşa yığılmır.
-const K='iksir';
+const K='iksir2';
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(K).then(c=>c.addAll(['./','fonts/fonts.css','manifest.webmanifest','ikon/192.png'])))});
-addEventListener('activate',e=>e.waitUntil(clients.claim()));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==K).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin||/\.(apk|mp4|jpg)$/.test(u.pathname))return;
