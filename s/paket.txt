@@ -1,0 +1,6 @@
+    versionCode=2 minSdk=24 targetSdk=36
+    versionName=1.1
+      runtime permissions:
+    seq=0, package=com.google.android.permissioncontroller
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 83.0.4103.106)
