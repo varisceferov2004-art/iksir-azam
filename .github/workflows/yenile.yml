@@ -1,0 +1,22 @@
+name: Özü yenilənsin
+# Fork (canlı sayt) hər 15 dəqiqədən bir əsas layihədəki yenilikləri götürür.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  yenile:
+    if: github.event.repository.fork || github.repository_owner != 'varisceferov2004-art'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          evvel=$(gh api repos/$R/commits/main --jq .sha)
+          gh api -X POST repos/$R/merge-upstream -f branch=main
+          sonra=$(gh api repos/$R/commits/main --jq .sha)
+          if [ "$evvel" != "$sonra" ]; then gh api -X POST repos/$R/pages/builds; else echo "Yenilik yoxdur"; fi
